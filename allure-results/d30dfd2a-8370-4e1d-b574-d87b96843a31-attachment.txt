@@ -1,0 +1,1 @@
+{'facility_name': 'Ganguly, Clinic', 'facility_type': 'Hospital', 'email': 'contact@ganguly,.com', 'phone': '9390251104', 'web_url': 'https://www.ganguly,.com', 'description': 'Ergonomic client-server core', 'tier': 'Tier 1', 'license_no': 'TN-HC-4354', 'license_type': 'Government', 'address_line1': '39/37\nCherian Ganj'}

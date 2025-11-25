@@ -1,0 +1,3 @@
+"DESCRIPTION","DURATION IN MS","NAME","PARENT SUITE","START TIME","STATUS","STOP TIME","SUB SUITE","SUITE","TEST CLASS","TEST METHOD"
+"","29250","test_facility_registration_positive","tests","2025-11-25","passed","2025-11-25","","test_facility_registration","",""
+"","12806","test_login_success","tests","2025-11-25","passed","2025-11-25","","test_login","",""

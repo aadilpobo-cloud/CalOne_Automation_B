@@ -1,0 +1,99 @@
+name: CALONE Automation CI
+
+on:
+  push:
+    branches:
+      - main
+  pull_request:
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+
+    permissions:
+      contents: write
+      pages: write
+      id-token: write
+
+    steps:
+      # -------------------------------------------------------------
+      # 1️⃣ Checkout Code
+      # -------------------------------------------------------------
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      # -------------------------------------------------------------
+      # 2️⃣ Install Python
+      # -------------------------------------------------------------
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.10"
+
+      # -------------------------------------------------------------
+      # 3️⃣ Install Dependencies
+      # -------------------------------------------------------------
+      - name: Install Python dependencies
+        run: |
+          pip install -r requirements.txt
+
+      # -------------------------------------------------------------
+      # 4️⃣ Install Playwright Browsers
+      # -------------------------------------------------------------
+      - name: Install Playwright Browsers
+        run: |
+          python -m playwright install --with-deps
+
+      # -------------------------------------------------------------
+      # 5️⃣ Run Pytest + Allure
+      # -------------------------------------------------------------
+      - name: Run Playwright Pytest Tests
+        run: |
+          pytest --browser chromium --alluredir=reports/allure-results
+
+      # -------------------------------------------------------------
+      # 6️⃣ Upload allure-results as artifact
+      # -------------------------------------------------------------
+      - name: Upload Allure Results Artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: allure-results
+          path: reports/allure-results
+
+      # -------------------------------------------------------------
+      # 7️⃣ Generate Allure HTML Report
+      # -------------------------------------------------------------
+      - name: Generate Allure Report HTML
+        uses: simple-elf/allure-report-action@v1.7
+        with:
+          allure_results: reports/allure-results
+          report_path: allure-report
+
+      # -------------------------------------------------------------
+      # 8️⃣ Upload Allure HTML (Artifact)
+      # -------------------------------------------------------------
+      - name: Upload Allure HTML Report
+        uses: actions/upload-artifact@v4
+        with:
+          name: allure-report
+          path: allure-report
+
+      # -------------------------------------------------------------
+      # 9️⃣ Deploy Allure report to GitHub Pages
+      # -------------------------------------------------------------
+      - name: Upload GitHub Pages Artifact
+        uses: actions/upload-pages-artifact@v2
+        with:
+          path: allure-report
+
+  deploy:
+    runs-on: ubuntu-latest
+    needs: test
+
+    permissions:
+      pages: write
+      id-token: write
+
+    steps:
+      - name: Deploy to GitHub Pages
+        uses: actions/deploy-pages@v2

@@ -1,0 +1,1 @@
+[{"uid":"2b06683ac0856257","name":"test_facility_registration_positive","time":{"start":1764058641046,"stop":1764058670296,"duration":29250},"status":"passed","severity":"normal"},{"uid":"c63ab28e987ad38e","name":"test_login_success","time":{"start":1764058671967,"stop":1764058684773,"duration":12806},"status":"passed","severity":"normal"}]

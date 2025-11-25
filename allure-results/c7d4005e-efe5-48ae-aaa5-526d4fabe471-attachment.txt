@@ -1,0 +1,1 @@
+{'facility_name': 'Dave, Healthcare', 'facility_type': 'Hospital', 'email': 'contact@dave,.com', 'phone': '8684788303', 'web_url': 'https://www.dave,.com', 'description': 'Advanced radical open architecture', 'tier': 'Tier 1', 'license_no': 'TN-HC-9044', 'license_type': 'Government', 'address_line1': '82/26, Ghosh Path'}
